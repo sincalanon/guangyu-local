@@ -327,7 +327,7 @@ Character 在既有 config JSON 增加 voiceProvider，旧记录默认为 qwen_o
 
 新增小窗行为回归并纳入 required_tests：重复返回/恢复仅创建一次 live、仅入会一次、挂断一次；拖动不重建视频或设置页、键盘与大字号布局、后台结束、准备期取消及晚到清理。宿主假 RTC 只证明 Flutter 层与业务命令路径，不代表真实 SDK 渲染切换无黑屏、无泄漏；真实媒体及视觉效果仍需双端设备验证，不创建收费会话作为自动验收。
 
-## 2026-12-03：模型提供者抽象与本地模型模式（xiaoyu-local 修改版）
+## 2026-12-03：模型提供者抽象与本地模型模式（guangyu-local 修改版）
 
 按用户要求重构通话链路并增加本地模型。原 CallCoordinator 中的 Vidu 实时版逻辑原样移入 `application/engines/vidu_realtime_engine.dart` 的 `ViduRealtimeEngine`（云端模式），通过 `CallStateHost` 读写同一份 CallSnapshot；CallCoordinator 保留原构造参数、`snapshot`、`changes`、`start`、`reconcile` 等公开接口，改为“唯一活动通话的拥有者 + 引擎路由”，继续满足 ADR-08（一台设备一个活动通话），既有云端测试无需改动。新增 `domain/conversation_ports.dart`，将 ASR（SpeechRecognizer）、LLM（ChatModel）、TTS（SpeechSynthesizer）、口型（AvatarRenderer）定义为独立端口，另有 MicrophoneStream、ClipPlayer 与共享生命周期的 ConversationBackend；`PipelineCallEngine` 只依赖这些端口完成“麦克风 → ASR → LLM 流式 → 按句 TTS → 播放 + 口型帧”，支持打断、静音、文字与动作（动作作为场景提示交给 LLM）。
 

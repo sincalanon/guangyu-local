@@ -75,7 +75,7 @@ def create_app(config: dict[str, Any] | None = None, runtime: Runtime | None = N
         status = await rt.health(backend)
         return {
             "ok": status["llm"]["ready"],
-            "name": "xiaoyu-local-server",
+            "name": "guangyu-local-server",
             "version": __version__,
             "protocol": PROTOCOL_VERSION,
             "latency_ms": round((time.perf_counter() - started) * 1000),

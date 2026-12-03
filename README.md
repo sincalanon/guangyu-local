@@ -6,7 +6,7 @@
 
 支持 **iOS / Android** · 当前版本 `0.1.0+1` · **内测中** · 接入 Vidu S2-Avatar 实时版
 
-> **xiaoyu-local 修改版**：本仓库是 [hsuehly/xiaoyu](https://github.com/hsuehly/xiaoyu) 的修改版本（modified version），在保留原有云端 Vidu 功能的基础上，重构了可插拔的模型提供者架构（ASR / LLM / TTS / 口型），并新增在局域网电脑上运行的[本地模型服务](#本地模型)（Ollama / llama.cpp / faster-whisper / SenseVoice / CosyVoice2 / MuseTalk）。感谢原作者 hsuehly。
+> **guangyu-local 修改版**：本仓库是 [hsuehly/xiaoyu](https://github.com/hsuehly/xiaoyu) 的修改版本（modified version），在保留原有云端 Vidu 功能的基础上，重构了可插拔的模型提供者架构（ASR / LLM / TTS / 口型），并新增在局域网电脑上运行的[本地模型服务](#本地模型)（Ollama / llama.cpp / faster-whisper / SenseVoice / CosyVoice2 / MuseTalk）。感谢原作者 hsuehly。
 
 ## 界面预览
 
@@ -40,8 +40,8 @@
 开发环境使用 Flutter `3.50.0` / Dart `3.14.0`；支持 Android 8.0+、iOS 15+。平台 SDK 与签名配置见[开发指南](docs/DEVELOPMENT.md)。
 
 ```sh
-git clone https://github.com/sincalanon/xiaoyu-local.git
-cd xiaoyu-local
+git clone https://github.com/sincalanon/guangyu-local.git
+cd guangyu-local
 flutter pub get
 flutter devices
 flutter run -d DEVICE_ID

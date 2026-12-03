@@ -2,7 +2,7 @@
 
 手机端「设置 → 模型来源 → 本地服务器」连接的电脑端服务。Python 3.10+，FastAPI + WebSocket。
 
-本目录属于 [xiaoyu-local](https://github.com/sincalanon/xiaoyu-local)（[hsuehly/xiaoyu](https://github.com/hsuehly/xiaoyu) 的修改版本），以 AGPL-3.0-only 发布。
+本目录属于 [guangyu-local](https://github.com/sincalanon/guangyu-local)（[hsuehly/xiaoyu](https://github.com/hsuehly/xiaoyu) 的修改版本），以 AGPL-3.0-only 发布。
 
 ## 目录
 

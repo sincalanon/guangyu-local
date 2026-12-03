@@ -6,7 +6,7 @@ A digital human companion app built with Flutter. Customize your companion's app
 
 Supports **iOS / Android** · Current version `0.1.0+1` · **Closed beta** · Powered by Vidu S2-Avatar Real-Time
 
-> **xiaoyu-local (modified version)**: this repository is a modified version of [hsuehly/xiaoyu](https://github.com/hsuehly/xiaoyu). It keeps the original cloud Vidu flow, refactors calls into pluggable providers (ASR / LLM / TTS / avatar), and adds a [local model mode](#local-models) served by a companion PC on your LAN. Thanks to the original author, hsuehly.
+> **guangyu-local (modified version)**: this repository is a modified version of [hsuehly/xiaoyu](https://github.com/hsuehly/xiaoyu). It keeps the original cloud Vidu flow, refactors calls into pluggable providers (ASR / LLM / TTS / avatar), and adds a [local model mode](#local-models) served by a companion PC on your LAN. Thanks to the original author, hsuehly.
 
 ## Interface Preview
 
@@ -39,8 +39,8 @@ The following iOS screenshots show the Home, Me, character creation, and call sc
 The development environment uses Flutter `3.50.0` / Dart `3.14.0`. The app supports Android 8.0+ and iOS 15+. See the [Development Guide](docs/DEVELOPMENT.md) for platform SDK and signing configuration.
 
 ```sh
-git clone https://github.com/sincalanon/xiaoyu-local.git
-cd xiaoyu-local
+git clone https://github.com/sincalanon/guangyu-local.git
+cd guangyu-local
 flutter pub get
 flutter devices
 flutter run -d DEVICE_ID

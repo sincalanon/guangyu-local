@@ -1,4 +1,6 @@
-# 小遇 Xiaoyu
+<p align="center"><img src="assets/branding/guangyu/png/guangyu_horizontal_1280x720.png" alt="Guangyu" width="640"></p>
+
+# 光遇 Guangyu Local
 
 [简体中文](README.md) | **English**
 

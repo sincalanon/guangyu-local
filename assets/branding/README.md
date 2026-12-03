@@ -8,3 +8,8 @@ Flutter 启动图恢复 contain 居中，再统一放大 1.06 倍，只裁切两
 原生图标使用 Lanczos 缩放：iOS 按 AppIcon.appiconset/Contents.json 的 size×scale 生成；Android mdpi/hdpi/xhdpi/xxhdpi/xxxhdpi 分别为 48/72/96/144/192 像素。adaptive foreground 恢复最初版本的 432×432 满幅图片，只将源图主体轻微放大；最终外形由系统蒙版生成，不预裁切。
 
 Android 12+ 原生启动页受系统 SplashScreen 规范限制，先显示品牌图标，再交给 Flutter 完整启动图。launch_icon 为 1152×1152，原图缩至 768×768 居中，保留系统圆形遮罩的安全空间；旧 Android 使用同一图标居中，不新增原生桥接或插件。
+
+## 光遇 Guangyu 品牌（guangyu-local）
+
+- `guangyu/`：用户提供的光遇 Logo 全套资源（png/svg，见 guangyu/README.txt）。
+- 原生图标（iOS AppIcon、Android mipmap、adaptive foreground、Android 12 launch_icon）与 `icon.png` 均由 `guangyu_app_icon_1024.png` 裁去外框（60px 边距）后 Lanczos 缩放生成；`launch.jpg` 启动图暂未替换。

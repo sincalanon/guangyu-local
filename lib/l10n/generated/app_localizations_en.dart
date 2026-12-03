@@ -334,6 +334,16 @@ class AppLocalizationsEn extends AppLocalizations {
           'Voice and voice model do not match. Please choose again.',
       'voiceChangeUnsupported': 'Doubao does not support changing voices during a call. Edit the character for the next call.',
       'textChatUnsupported': 'This voice model does not support text chat. Speak directly or use quick actions.',
+      'localServerMissing':
+          'Enter the local server address under Model source first.',
+      'localServerUnreachable': 'Can\'t reach the local server. Make sure local_server is running and the phone is on the same network.',
+      'localServerLost': 'Lost connection to the local server.',
+      'localLlmUnavailable': 'Local LLM unavailable. Check that Ollama / llama-server is running and the model is downloaded.',
+      'llmFailed': 'The model failed to reply. Try again shortly.',
+      'ttsFailed': 'Speech synthesis failed; this reply is shown as text only.',
+      'asrUnavailable': 'Local speech recognition is unavailable. Use text chat or check the server log.',
+      'openAiConfigMissing': 'Enter the custom API base URL and model name.',
+      'modelSourceUnavailable': 'This model source is unavailable.',
       'other':
           'The operation did not complete. Check the network or try later.',
     });
@@ -765,4 +775,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceStopPreview(String voice) {
     return 'Stop previewing $voice';
   }
+
+  @override
+  String get modelSource => 'Model source';
+
+  @override
+  String get modelSourceHint =>
+      'Choose where call models run. Cloud Vidu is the original realtime avatar; the local server runs open models on your PC.';
+
+  @override
+  String get modelSourceCloud => 'Cloud Vidu';
+
+  @override
+  String get modelSourceCloudHint =>
+      'Vidu realtime avatar + Agora. Needs a Vidu API Key; billed by the platform.';
+
+  @override
+  String get modelSourceLocal => 'Local server';
+
+  @override
+  String get modelSourceLocalHint =>
+      'Connects to local_server on a PC in your LAN: local speech recognition, LLM, TTS and lip-sync video.';
+
+  @override
+  String get modelSourceOpenAi => 'Custom OpenAI-compatible API';
+
+  @override
+  String get modelSourceOpenAiHint =>
+      'Text only: enter base URL, key and model. Replies appear as captions.';
+
+  @override
+  String get localServerAddress => 'Server address';
+
+  @override
+  String get localServerAddressHint => 'e.g. 192.168.1.10:8765';
+
+  @override
+  String get localServerToken => 'Access token (optional)';
+
+  @override
+  String get localLlmBackend => 'LLM backend';
+
+  @override
+  String get localLlmBackendAuto => 'Server default';
+
+  @override
+  String get localModelName => 'Model name (optional)';
+
+  @override
+  String get localModelHint =>
+      'Leave empty for the server default, e.g. qwen2.5:7b';
+
+  @override
+  String get localVideo => 'Lip-sync video';
+
+  @override
+  String get localVideoHint =>
+      'Uses MuseTalk on the character photo; falls back to a still portrait when the GPU can\'t keep up.';
+
+  @override
+  String get testConnection => 'Test connection';
+
+  @override
+  String get openAiBaseUrl => 'Base URL';
+
+  @override
+  String get openAiBaseUrlHint => 'e.g. http://192.168.1.10:1234/v1';
+
+  @override
+  String get openAiKey => 'API Key (optional)';
+
+  @override
+  String get openAiModel => 'Model';
+
+  @override
+  String get localCaptionHint => 'Speak, or tap Text to start';
+
+  @override
+  String connectionOk(String latency, String detail) {
+    return 'Connected ($latency ms): $detail';
+  }
+
+  @override
+  String get localLlmBackendOpenAi => 'OpenAI-compatible';
 }

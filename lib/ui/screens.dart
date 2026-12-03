@@ -13,6 +13,7 @@ import 'core/widgets.dart';
 import 'core/portrait_tile.dart';
 import 'call_history.dart';
 import 'character_menu.dart';
+export 'model_source_screen.dart';
 
 export 'account_editor.dart';
 export 'call_history.dart';
@@ -342,32 +343,44 @@ class _CharacterCard extends ConsumerWidget {
   const _CharacterCard(this.character);
   final Character character;
 
-  Future<void> _chat(BuildContext context, WidgetRef ref) =>
-      guarded(context, () async {
-        final controller = ref.read(controllerProvider);
-        if (controller.calls.snapshot.active) {
-          unawaited(context.push('/call'));
-          return;
-        }
-        if (!controller.hasCredential) {
-          unawaited(context.push('/account'));
-          return;
-        }
-        if (!character.ready) {
+  Future<void> _chat(BuildContext context, WidgetRef ref) => guarded(
+    context,
+    () async {
+      final controller = ref.read(controllerProvider);
+      if (controller.calls.snapshot.active) {
+        unawaited(context.push('/call'));
+        return;
+      }
+      if (!controller.usesCloud) {
+        // Local / custom API: no Vidu key, cloud avatar or billing involved.
+        if (character.name.trim().isEmpty || character.persona.trim().isEmpty) {
           unawaited(context.push('/edit/${character.id}'));
           return;
         }
-        if (!await confirm(
-          context,
-          context.s.callCostTitle,
-          context.s.callCostBody,
-        )) {
-          return;
-        }
-        if (!context.mounted) return;
         unawaited(controller.start(character));
         unawaited(context.push('/call'));
-      });
+        return;
+      }
+      if (!controller.hasCredential) {
+        unawaited(context.push('/account'));
+        return;
+      }
+      if (!character.ready) {
+        unawaited(context.push('/edit/${character.id}'));
+        return;
+      }
+      if (!await confirm(
+        context,
+        context.s.callCostTitle,
+        context.s.callCostBody,
+      )) {
+        return;
+      }
+      if (!context.mounted) return;
+      unawaited(controller.start(character));
+      unawaited(context.push('/call'));
+    },
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => PortraitTile(
@@ -531,6 +544,25 @@ class SettingsScreen extends ConsumerWidget {
                   : context.s.keyMissing,
             ),
             onTap: () => context.push('/account'),
+          ),
+        ),
+        gap(12),
+        AppSurface(
+          padding: EdgeInsets.zero,
+          child: ListTile(
+            key: const Key('model-source'),
+            title: Text(context.s.modelSource),
+            leading: const Icon(Icons.memory_outlined, size: 22),
+            trailing: const Icon(Icons.chevron_right),
+            subtitle: Text(switch (ref
+                .watch(controllerProvider)
+                .modelSource
+                .source) {
+              ModelSource.cloudVidu => context.s.modelSourceCloud,
+              ModelSource.localServer => context.s.modelSourceLocal,
+              ModelSource.openAiCompatible => context.s.modelSourceOpenAi,
+            }),
+            onTap: () => context.push('/model-source'),
           ),
         ),
         section(context, context.s.privacy),

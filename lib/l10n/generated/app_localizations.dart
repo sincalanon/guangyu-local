@@ -580,7 +580,7 @@ abstract class AppLocalizations {
   /// No description provided for @error.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, missingKey{Set up your API Key first.} unauthorized{Invalid API Key. Please check it.} forbidden{This account cannot access the resource.} channelUnavailable{Agora is unavailable. Confirm channel access with Vidu.} insufficientCredit{Insufficient Vidu credits.} characterIncomplete{Complete the name, persona, ready avatar and compatible voice.} wrongCredential{This companion belongs to another credential profile. Restore its original profile.} microphoneDenied{Microphone permission is required. Allow it in system settings.} pendingCall{An earlier call has not been confirmed ended. Check History first.} prepareTimeout{Preparation timed out. Ending and checking status.} connectionLost{Connection lost. Ending and checking status.} notConnected{Connect a live call first.} actionCooldown{Wait two seconds before sending another action.} imageInvalid{Choose a supported image smaller than 20 MB.} inputInvalid{Check the input and its length.} voicePending{A voice update is awaiting confirmation.} voiceUnknown{Voice update outcome unknown. Change it in the next call.} voiceChangeFailed{Voice update failed. The accepted voice is unchanged.} commandRejected{The platform rejected the command.} notFound{Resource missing or temporarily unavailable.} protocol{The platform response is incompatible. Keep the pending record.} characterFieldsIncomplete{Enter a name and persona, choose a voice, and check the text length limits.} avatarUploadFailed{Photo upload failed. The original is saved. Submit again or recreate it in Advanced settings.} avatarImageChanged{The photo or account changed. Submit the current photo again.} avatarUploadUnknown{Photo upload outcome unknown. Check existing avatars in Advanced settings or recreate it manually.} avatarProcessing{Your cloud avatar is processing. Details are saved. Its status updates automatically; you can return Home.} avatarFailed{Cloud avatar processing failed. Recreate it in Advanced settings or choose another photo.}voiceInvalid{Voice and voice model do not match. Please choose again.}voiceChangeUnsupported{Doubao does not support changing voices during a call. Edit the character for the next call.}textChatUnsupported{This voice model does not support text chat. Speak directly or use quick actions.} other{The operation did not complete. Check the network or try later.}}'**
+  /// **'{code, select, missingKey{Set up your API Key first.} unauthorized{Invalid API Key. Please check it.} forbidden{This account cannot access the resource.} channelUnavailable{Agora is unavailable. Confirm channel access with Vidu.} insufficientCredit{Insufficient Vidu credits.} characterIncomplete{Complete the name, persona, ready avatar and compatible voice.} wrongCredential{This companion belongs to another credential profile. Restore its original profile.} microphoneDenied{Microphone permission is required. Allow it in system settings.} pendingCall{An earlier call has not been confirmed ended. Check History first.} prepareTimeout{Preparation timed out. Ending and checking status.} connectionLost{Connection lost. Ending and checking status.} notConnected{Connect a live call first.} actionCooldown{Wait two seconds before sending another action.} imageInvalid{Choose a supported image smaller than 20 MB.} inputInvalid{Check the input and its length.} voicePending{A voice update is awaiting confirmation.} voiceUnknown{Voice update outcome unknown. Change it in the next call.} voiceChangeFailed{Voice update failed. The accepted voice is unchanged.} commandRejected{The platform rejected the command.} notFound{Resource missing or temporarily unavailable.} protocol{The platform response is incompatible. Keep the pending record.} characterFieldsIncomplete{Enter a name and persona, choose a voice, and check the text length limits.} avatarUploadFailed{Photo upload failed. The original is saved. Submit again or recreate it in Advanced settings.} avatarImageChanged{The photo or account changed. Submit the current photo again.} avatarUploadUnknown{Photo upload outcome unknown. Check existing avatars in Advanced settings or recreate it manually.} avatarProcessing{Your cloud avatar is processing. Details are saved. Its status updates automatically; you can return Home.} avatarFailed{Cloud avatar processing failed. Recreate it in Advanced settings or choose another photo.}voiceInvalid{Voice and voice model do not match. Please choose again.}voiceChangeUnsupported{Doubao does not support changing voices during a call. Edit the character for the next call.}textChatUnsupported{This voice model does not support text chat. Speak directly or use quick actions.}localServerMissing{Enter the local server address under Model source first.}localServerUnreachable{Can\'t reach the local server. Make sure local_server is running and the phone is on the same network.}localServerLost{Lost connection to the local server.}localLlmUnavailable{Local LLM unavailable. Check that Ollama / llama-server is running and the model is downloaded.}llmFailed{The model failed to reply. Try again shortly.}ttsFailed{Speech synthesis failed; this reply is shown as text only.}asrUnavailable{Local speech recognition is unavailable. Use text chat or check the server log.}openAiConfigMissing{Enter the custom API base URL and model name.}modelSourceUnavailable{This model source is unavailable.} other{The operation did not complete. Check the network or try later.}}'**
   String error(String code);
 
   /// No description provided for @confirm.
@@ -918,6 +918,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop previewing {voice}'**
   String voiceStopPreview(String voice);
+
+  /// No description provided for @modelSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Model source'**
+  String get modelSource;
+
+  /// No description provided for @modelSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where call models run. Cloud Vidu is the original realtime avatar; the local server runs open models on your PC.'**
+  String get modelSourceHint;
+
+  /// No description provided for @modelSourceCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Vidu'**
+  String get modelSourceCloud;
+
+  /// No description provided for @modelSourceCloudHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidu realtime avatar + Agora. Needs a Vidu API Key; billed by the platform.'**
+  String get modelSourceCloudHint;
+
+  /// No description provided for @modelSourceLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local server'**
+  String get modelSourceLocal;
+
+  /// No description provided for @modelSourceLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connects to local_server on a PC in your LAN: local speech recognition, LLM, TTS and lip-sync video.'**
+  String get modelSourceLocalHint;
+
+  /// No description provided for @modelSourceOpenAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom OpenAI-compatible API'**
+  String get modelSourceOpenAi;
+
+  /// No description provided for @modelSourceOpenAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Text only: enter base URL, key and model. Replies appear as captions.'**
+  String get modelSourceOpenAiHint;
+
+  /// No description provided for @localServerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get localServerAddress;
+
+  /// No description provided for @localServerAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 192.168.1.10:8765'**
+  String get localServerAddressHint;
+
+  /// No description provided for @localServerToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Access token (optional)'**
+  String get localServerToken;
+
+  /// No description provided for @localLlmBackend.
+  ///
+  /// In en, this message translates to:
+  /// **'LLM backend'**
+  String get localLlmBackend;
+
+  /// No description provided for @localLlmBackendAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Server default'**
+  String get localLlmBackendAuto;
+
+  /// No description provided for @localModelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Model name (optional)'**
+  String get localModelName;
+
+  /// No description provided for @localModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for the server default, e.g. qwen2.5:7b'**
+  String get localModelHint;
+
+  /// No description provided for @localVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Lip-sync video'**
+  String get localVideo;
+
+  /// No description provided for @localVideoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses MuseTalk on the character photo; falls back to a still portrait when the GPU can\'t keep up.'**
+  String get localVideoHint;
+
+  /// No description provided for @testConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get testConnection;
+
+  /// No description provided for @openAiBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Base URL'**
+  String get openAiBaseUrl;
+
+  /// No description provided for @openAiBaseUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. http://192.168.1.10:1234/v1'**
+  String get openAiBaseUrlHint;
+
+  /// No description provided for @openAiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API Key (optional)'**
+  String get openAiKey;
+
+  /// No description provided for @openAiModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get openAiModel;
+
+  /// No description provided for @localCaptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak, or tap Text to start'**
+  String get localCaptionHint;
+
+  /// No description provided for @connectionOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected ({latency} ms): {detail}'**
+  String connectionOk(String latency, String detail);
+
+  /// No description provided for @localLlmBackendOpenAi.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI-compatible'**
+  String get localLlmBackendOpenAi;
 }
 
 class _AppLocalizationsDelegate

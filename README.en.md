@@ -6,6 +6,8 @@ A digital human companion app built with Flutter. Customize your companion's app
 
 Supports **iOS / Android** · Current version `0.1.0+1` · **Closed beta** · Powered by Vidu S2-Avatar Real-Time
 
+> **xiaoyu-local (modified version)**: this repository is a modified version of [hsuehly/xiaoyu](https://github.com/hsuehly/xiaoyu). It keeps the original cloud Vidu flow, refactors calls into pluggable providers (ASR / LLM / TTS / avatar), and adds a [local model mode](#local-models) served by a companion PC on your LAN. Thanks to the original author, hsuehly.
+
 ## Interface Preview
 
 A dark background with soft purple accents, featuring a branded launch screen, floating two-tab navigation, horizontal character lists, full-screen calls, and text/action input panels.
@@ -37,8 +39,8 @@ The following iOS screenshots show the Home, Me, character creation, and call sc
 The development environment uses Flutter `3.50.0` / Dart `3.14.0`. The app supports Android 8.0+ and iOS 15+. See the [Development Guide](docs/DEVELOPMENT.md) for platform SDK and signing configuration.
 
 ```sh
-git clone https://github.com/hsuehly/xiaoyu.git
-cd xiaoyu
+git clone https://github.com/sincalanon/xiaoyu-local.git
+cd xiaoyu-local
 flutter pub get
 flutter devices
 flutter run -d DEVICE_ID
@@ -55,6 +57,20 @@ Real calls require real-time API access and sufficient balance on [Vidu](https:/
 The mainland China version of Doubao supports voice and quick actions. Text conversations and changing voices during a call are currently unavailable. Keep the app in the foreground during calls.
 
 The app is currently in closed beta. The component edition, knowledge base import, memory management, and in-app voice cloning are not yet available. See the [Usage Guide](docs/USAGE.md) for the full scope.
+
+## Local Models
+
+Settings → **Model source** offers three choices: **Cloud Vidu** (original behaviour), **Local server**, and **Custom OpenAI-compatible API** (text-only chat with base URL, key and model).
+
+The local server (`local_server/`, Python FastAPI + WebSocket) runs on your Windows/Linux PC; the phone connects over the LAN (default port 8765) and uses **Test connection** (`GET /health`). Pipeline: phone mic → server VAD + ASR (faster-whisper or SenseVoice) → LLM (Ollama, llama.cpp `llama-server` / llama-cpp-python, or any OpenAI-compatible endpoint) → per-sentence TTS (CosyVoice2, edge-tts fallback) → optional MuseTalk lip-sync frames from the character photo, falling back to audio + still portrait when the GPU can't keep up.
+
+Quick start on Windows: install Ollama (`ollama pull qwen2.5:7b`) or start `local_server\scripts\start_llama_server_windows.bat`, then run `local_server\start_windows.bat` (`--mock` runs without models) and enter the printed `http://192.168.x.x:8765` address in the app. Example llama.cpp command (CUDA build from the [releases page](https://github.com/ggml-org/llama.cpp/releases)):
+
+```bat
+llama-server -m qwen2.5-7b-instruct-q4_k_m.gguf -ngl 99 -c 4096 --port 8080
+```
+
+The full Chinese section in [README.md](README.md#本地模型) contains install steps, the verified model download table (Hugging Face + ModelScope mirrors) and 8 GB VRAM guidance; server details are in [local_server/README.md](local_server/README.md).
 
 ## Detailed Documentation
 
@@ -76,5 +92,7 @@ The linked project documents are currently in Chinese.
 ## License
 
 Copyright (c) 2026 hsuehly. Original code is licensed under [AGPL-3.0-only](LICENSE). Use, modification, and distribution must comply with the license's source code availability requirements.
+
+This is a modified version, changed by sincalanon from December 2026 (provider abstraction, local model mode, `local_server/`). Modifications are released under AGPL-3.0-only; the original copyright notice is retained. Original project: <https://github.com/hsuehly/xiaoyu>. Local models and weights are downloaded by the user and follow their own licenses.
 
 Brand assets and third-party materials are excluded from this code license. Third-party dependencies and SDKs remain subject to their respective licenses and terms of service.

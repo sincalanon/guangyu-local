@@ -14,6 +14,7 @@ import '../presentation/controllers.dart';
 import 'call_composer.dart';
 import 'core/design.dart';
 import 'core/widgets.dart';
+import 'integrations/local_avatar_surface.dart';
 import 'integrations/rtc_video_surface.dart';
 
 final presenceAnimationProvider = Provider<bool>((ref) => true);
@@ -69,6 +70,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
         background: _CallBackdrop(
           call: call,
           session: coordinator.rtc,
+          frames: coordinator.avatarFrames,
           preparing: true,
         ),
         body: SafeArea(
@@ -175,6 +177,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       background: _CallBackdrop(
         call: call,
         session: coordinator.rtc,
+        frames: coordinator.avatarFrames,
         preparing: false,
       ),
       body: SafeArea(
@@ -253,6 +256,10 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                           AppSurface(child: Text(s.error(call.error!))),
                         if (call.phase == CallPhase.pending)
                           AppSurface(child: Text(s.endPending)),
+                        if (call.source != ModelSource.cloudVidu &&
+                            call.callId != null &&
+                            call.interactive)
+                          _LiveCaption(callId: call.callId!),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
@@ -481,15 +488,53 @@ class _CallPresenceState extends State<_CallPresence>
   );
 }
 
+/// Latest reply of a local / custom-API call. Cloud calls show subtitles in
+/// history only, as before; text-only sources need the reply on screen.
+class _LiveCaption extends ConsumerWidget {
+  const _LiveCaption({required this.callId});
+  final String callId;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final messages = ref.watch(messagesProvider(callId)).value ?? const [];
+    ChatMessage? last;
+    for (final m in messages.reversed) {
+      if (m.speaker == 'assistant') {
+        last = m;
+        break;
+      }
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: AppSurface(
+        key: const Key('live-caption'),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 160),
+          child: SingleChildScrollView(
+            reverse: true,
+            child: Text(
+              last?.content ?? context.s.localCaptionHint,
+              style: TextStyle(
+                color: last == null ? XiaoyuDesign.muted : XiaoyuDesign.text,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// One stable video element survives the loading-to-call body transition.
 class _CallBackdrop extends StatelessWidget {
   const _CallBackdrop({
     required this.call,
     required this.session,
     required this.preparing,
+    this.frames,
   });
   final CallSnapshot call;
   final RtcSession? session;
+  final Stream<Uint8List?>? frames;
   final bool preparing;
   @override
   Widget build(BuildContext context) {
@@ -513,6 +558,14 @@ class _CallBackdrop extends StatelessWidget {
           key: ValueKey('${call.video!.roomId}:${call.video!.uid}'),
           session: session,
           video: call.video!,
+        )
+      else if (call.character != null &&
+          frames != null &&
+          call.source == ModelSource.localServer &&
+          visible)
+        LocalAvatarSurface(
+          frames: frames!,
+          fallback: Portrait(call.character!, height: double.infinity),
         )
       else if (call.character != null)
         Portrait(call.character!, height: double.infinity)

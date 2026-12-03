@@ -312,6 +312,15 @@ class AppLocalizationsZh extends AppLocalizations {
       'voiceInvalid': '音色与语音模型不匹配，请重新选择。',
       'voiceChangeUnsupported': '豆包暂不支持通话中更换音色，请在角色编辑页设置下次通话的声音。',
       'textChatUnsupported': '此语音模型暂不支持文字对话，请直接说话或使用快捷动作。',
+      'localServerMissing': '请先在「模型来源」中填写本地服务器地址。',
+      'localServerUnreachable': '无法连接本地服务器，请确认电脑已运行 local_server，且手机与电脑在同一局域网。',
+      'localServerLost': '与本地服务器的连接已中断。',
+      'localLlmUnavailable': '本地大模型不可用，请检查 Ollama / llama-server 是否已启动并已下载模型。',
+      'llmFailed': '大模型回复失败，请稍后再试。',
+      'ttsFailed': '语音合成失败，本句回复仅以文字显示。',
+      'asrUnavailable': '本地语音识别不可用，请使用文字对话或检查服务器日志。',
+      'openAiConfigMissing': '请填写自定义 API 的 Base URL 与模型名称。',
+      'modelSourceUnavailable': '当前模型来源不可用。',
       'other': '操作未完成，请检查网络或稍后重试。',
     });
     return '$_temp0';
@@ -729,4 +738,82 @@ class AppLocalizationsZh extends AppLocalizations {
   String voiceStopPreview(String voice) {
     return '停止试听$voice';
   }
+
+  @override
+  String get modelSource => '模型来源';
+
+  @override
+  String get modelSourceHint => '选择通话使用的模型。云端 Vidu 为原有实时数字人；本地服务器在你的电脑上运行开源模型。';
+
+  @override
+  String get modelSourceCloud => '云端 Vidu';
+
+  @override
+  String get modelSourceCloudHint => 'Vidu 实时数字人 + 声网，需要 Vidu API Key，按平台计费。';
+
+  @override
+  String get modelSourceLocal => '本地服务器';
+
+  @override
+  String get modelSourceLocalHint =>
+      '连接局域网内电脑上的 local_server：本地语音识别、大模型、语音合成与口型视频。';
+
+  @override
+  String get modelSourceOpenAi => '自定义 OpenAI 兼容 API';
+
+  @override
+  String get modelSourceOpenAiHint => '仅文字对话：填写 Base URL、Key 与模型名，回复以字幕显示。';
+
+  @override
+  String get localServerAddress => '服务器地址';
+
+  @override
+  String get localServerAddressHint => '例如 192.168.1.10:8765';
+
+  @override
+  String get localServerToken => '访问令牌（可选）';
+
+  @override
+  String get localLlmBackend => 'LLM 后端';
+
+  @override
+  String get localLlmBackendAuto => '服务器默认';
+
+  @override
+  String get localModelName => '模型名称（可选）';
+
+  @override
+  String get localModelHint => '留空使用服务器配置，例如 qwen2.5:7b';
+
+  @override
+  String get localVideo => '实时口型视频';
+
+  @override
+  String get localVideoHint => '使用 MuseTalk 从角色照片生成口型；显卡跟不上时自动改为静态形象。';
+
+  @override
+  String get testConnection => '测试连接';
+
+  @override
+  String get openAiBaseUrl => 'Base URL';
+
+  @override
+  String get openAiBaseUrlHint => '例如 http://192.168.1.10:1234/v1';
+
+  @override
+  String get openAiKey => 'API Key（可选）';
+
+  @override
+  String get openAiModel => '模型';
+
+  @override
+  String get localCaptionHint => '说话或点按「文字」开始对话';
+
+  @override
+  String connectionOk(String latency, String detail) {
+    return '连接成功（$latency 毫秒）：$detail';
+  }
+
+  @override
+  String get localLlmBackendOpenAi => 'OpenAI 兼容';
 }

@@ -1,0 +1,6 @@
+# 核心服务（必装）。Core server; enough for --mock mode and Ollama / llama-server / OpenAI-compatible LLMs.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+pyyaml>=6.0
+numpy>=1.23

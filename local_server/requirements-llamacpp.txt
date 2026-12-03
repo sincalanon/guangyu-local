@@ -1,0 +1,5 @@
+# 可选：进程内 llama.cpp（llm.llamacpp.mode: python）。
+# 推荐优先使用官方 llama-server（无需编译，见 scripts/start_llama_server_windows.bat）。
+# Windows + CUDA 预编译轮子（cu121/cu122/cu123/cu124 按 CUDA 版本选择）：
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+llama-cpp-python>=0.3

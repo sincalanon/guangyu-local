@@ -8,6 +8,9 @@ import 'package:uuid/uuid.dart';
 import '../app/runtime.dart' as runtime;
 import '../application/call_coordinator.dart';
 import '../data/character_repository.dart';
+import '../data/services/local_server_client.dart';
+import '../data/services/openai_chat.dart';
+import '../domain/model_source.dart';
 import '../domain/models.dart';
 import '../domain/official_character.dart';
 
@@ -104,6 +107,11 @@ class ScreenController {
       ? _runtime.characters
       : _edits[editId] ?? (throw const AppFailure('avatarImageChanged'));
   CallCoordinator get calls => _runtime.calls;
+  ModelSourceSettings get modelSource => _runtime.modelSources.current;
+
+  /// Cloud (Vidu) mode needs a Vidu key and a cloud avatar; the other model
+  /// sources only need a character name and persona.
+  bool get usesCloud => modelSource.usesCloud;
   bool get hasCredential => _runtime.credentials.current != null;
   bool get remembered => _runtime.credentials.remembered;
   bool get hasCredentialProfile => _runtime.credentials.currentId != null;
@@ -143,6 +151,11 @@ class ScreenController {
       _characters(editId).upload(c);
   Future<Character> submitCharacter(Character c, {String? editId}) async {
     final repository = _characters(editId);
+    if (!usesCloud) {
+      // Local models use the photo directly; no cloud avatar is created.
+      validateCharacterDetails(c);
+      return repository.publish(c);
+    }
     final result = await repository.submit(c);
     return repository.publish(result);
   }
@@ -155,7 +168,7 @@ class ScreenController {
     bool Function() active, {
     String? editId,
   }) async* {
-    if (!hasCredential || !active()) return;
+    if (!hasCredential || !usesCloud || !active()) return;
     final repository = _characters(editId);
     var current = await repository.character(image.id);
     if (!active() || current == null || current.imagePath != image.imagePath) {
@@ -277,7 +290,36 @@ class ScreenController {
     await _runtime.credentials.clear();
   }
 
+  Future<void> saveModelSource(ModelSourceSettings value) async {
+    if (calls.snapshot.active) throw const AppFailure('pendingCall');
+    await _runtime.modelSources.save(value);
+  }
+
+  /// 测试连接 for the local server (GET /health).
+  Future<LocalServerHealth> testLocalServer(ModelSourceSettings value) async {
+    final api = LocalServerApi();
+    try {
+      return await api.check(value);
+    } finally {
+      api.dispose();
+    }
+  }
+
+  /// 测试连接 for a custom OpenAI-compatible endpoint.
+  Future<String> testOpenAi(ModelSourceSettings value) async {
+    value.validate();
+    final model = OpenAiChatModel(value);
+    try {
+      return await model.check();
+    } finally {
+      model.dispose();
+    }
+  }
+
   Future<void> start(Character c) {
+    if (!usesCloud) {
+      return calls.startPipeline(c, modelSource, profileId);
+    }
     final credential = _runtime.credentials.current;
     if (credential == null) throw const AppFailure('missingKey');
     return calls.start(c, credential, profileId);

@@ -48,7 +48,9 @@ class _CallComposerState extends ConsumerState<CallComposer> {
         Navigator.of(context).pop();
       }
     });
-    final textSupported = call.character?.voiceProvider != VoiceProvider.doubao;
+    final textSupported =
+        call.source != ModelSource.cloudVidu ||
+        call.character?.voiceProvider != VoiceProvider.doubao;
     final actions = category.actions;
     final actionHeight = math.max(
       48.0,

@@ -25,6 +25,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (_, s) => _page(s, const SettingsScreen()),
       ),
       GoRoute(
+        path: '/model-source',
+        pageBuilder: (_, s) => _page(s, const ModelSourceScreen()),
+      ),
+      GoRoute(
         path: '/edit/:id',
         pageBuilder: (_, s) =>
             _page(s, EditorScreen(id: s.pathParameters['id']!)),

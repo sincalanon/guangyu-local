@@ -1,0 +1,13 @@
+# 本地模型可选依赖（按需安装）。Optional model backends.
+# 先安装与显卡驱动匹配的 PyTorch CUDA 版，例如：
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+#
+# ASR：faster-whisper（推荐，CTranslate2，不依赖 PyTorch）
+faster-whisper>=1.0
+# ASR：SenseVoice（FunASR，需要 PyTorch）
+funasr>=1.1
+# TTS 轻量备用（需联网，不占显存）
+edge-tts>=6.1
+# CosyVoice2 与 MuseTalk 依赖较多且版本固定，请按 README 在各自仓库目录里安装：
+#   third_party/CosyVoice  -> pip install -r requirements.txt
+#   third_party/MuseTalk   -> pip install -r requirements.txt + mmcv/mmdet/mmpose

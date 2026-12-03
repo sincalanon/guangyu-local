@@ -842,3 +842,34 @@ M0 必须先回答账号声网通道可用、无摄像头媒体链路、心跳/�
 - [Riverpod](https://riverpod.dev/docs/whats_new)、[Drift 数据迁移](https://drift.simonbinder.eu/migrations/)、[Flutter 国际化](https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization)：状态生命周期、数据库升级与 ARB 资源生成。
 
 本仓库按以上架构逐步实现，实际完成范围与验证结果见 README。参考项目只用于设计对照，不复制其源码或素材。收费通话验证由用户在 App 中明确发起。
+
+## 附：模型提供者与本地模式（xiaoyu-local 修改版）
+
+```mermaid
+flowchart LR
+    UI[页面 / Riverpod 控制器] --> CC[CallCoordinator<br/>唯一活动通话 + 路由]
+    CC --> VE[ViduRealtimeEngine<br/>云端模式：Vidu 实时版 + Agora]
+    CC --> PE[PipelineCallEngine<br/>本地 / 自定义 API]
+    PE --> ASR[SpeechRecognizer]
+    PE --> LLM[ChatModel]
+    PE --> TTS[SpeechSynthesizer]
+    PE --> AV[AvatarRenderer]
+    ASR & LLM & TTS & AV --> LSB[LocalServerBackend<br/>WS /ws/session]
+    LLM --> OAI[OpenAiBackend<br/>/chat/completions]
+    LSB <-->|局域网| SRV[local_server<br/>Ollama · llama.cpp · faster-whisper · SenseVoice · CosyVoice2 · MuseTalk]
+```
+
+| 模块 | 位置 | 职责 |
+| --- | --- | --- |
+| ModelSource / ModelSourceSettings | `lib/domain/model_source.dart` | 云端 Vidu / 本地服务器 / OpenAI 兼容 三种来源与校验 |
+| 端口 | `lib/domain/conversation_ports.dart`、`lib/domain/call_engine.dart` | ASR、LLM、TTS、口型、麦克风、播放器、CallEngine、CallStateHost |
+| ViduRealtimeEngine | `lib/application/engines/vidu_realtime_engine.dart` | 原云端逻辑，行为不变 |
+| PipelineCallEngine | `lib/application/engines/pipeline_call_engine.dart` | 编排本地链路、分句、打断、口型帧对齐 |
+| LocalServerBackend / LocalServerApi | `lib/data/services/local_server_client.dart` | WebSocket 多路复用四个端口；`/health` 测试连接 |
+| OpenAiChatModel / OpenAiBackend | `lib/data/services/openai_chat.dart` | OpenAI 兼容流式对话 |
+| RecordMicrophone / AudioClipPlayer | `lib/data/services/pipeline_audio.dart` | record 麦克风流；audioplayers 按句播放 |
+| ModelSourceRepository | `lib/data/local/model_source_repository.dart` | 设置表 + 安全存储 |
+| ModelSourceScreen | `lib/ui/model_source_screen.dart` | 设置 → 模型来源、测试连接、LLM 后端选择 |
+| LocalAvatarSurface | `lib/ui/integrations/local_avatar_surface.dart` | 局部刷新显示口型帧 |
+
+本地模式不创建 Vidu live、不使用 RTC，历史记录以 `local-server` / `openai-compatible` 作为凭证范围保存，结束即确认。决策见 [DECISIONS.md](DECISIONS.md) 2026-12-03 条目，服务端说明见 [local_server/README.md](../local_server/README.md)。

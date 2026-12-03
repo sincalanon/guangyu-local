@@ -1,0 +1,105 @@
+# 小遇本地模型服务配置（复制为 config.yaml 后修改）
+# Xiaoyu local model server config. Copy to config.yaml and edit.
+
+server:
+  host: 0.0.0.0          # 0.0.0.0 才能让同一局域网的手机访问
+  port: 8765
+  # 可选：设置后手机端需在「本地服务器」地址中填写相同的令牌（?token=xxx 或设置页令牌字段）
+  token: ""
+  log_level: info
+
+# ---------------- LLM（对话） ----------------
+llm:
+  # 可选 ollama / llamacpp / openai / mock
+  # App 端「本地服务器 → LLM 后端」的选择会覆盖这里的默认值（前提是对应段落已配置）。
+  backend: ollama
+  system_prompt_suffix: "请用简短、自然的口语回答，每次回答不超过三句话。"
+  temperature: 0.7
+  max_tokens: 512
+  history_turns: 12
+
+  ollama:
+    base_url: http://127.0.0.1:11434
+    model: qwen2.5:7b        # 8GB 显存与 TTS/MuseTalk 同时运行时建议 qwen2.5:3b
+    keep_alive: 30m
+    num_ctx: 4096
+
+  llamacpp:
+    # mode: server  → 连接 llama-server（OpenAI 兼容 /v1/chat/completions）
+    # mode: python  → 进程内使用 llama-cpp-python 直接加载 GGUF
+    mode: server
+    base_url: http://127.0.0.1:8080
+    model: qwen2.5-7b-instruct   # llama-server 会忽略模型名，仅用于显示
+    api_key: ""                  # llama-server 以 --api-key 启动时填写
+    # 以下仅 mode: python 使用
+    model_path: models/qwen2.5-3b-instruct-q4_k_m.gguf
+    n_gpu_layers: -1             # -1 = 全部放到 GPU
+    n_ctx: 4096
+    chat_format: null            # 留空则使用 GGUF 内置模板
+
+  openai:
+    # 任意 OpenAI 兼容端点：LM Studio(http://127.0.0.1:1234/v1)、vLLM、云端 API 等
+    base_url: http://127.0.0.1:1234/v1
+    api_key: ""
+    model: qwen2.5-7b-instruct
+
+# ---------------- ASR（语音识别） ----------------
+asr:
+  # 可选 faster_whisper / sensevoice / mock
+  backend: faster_whisper
+  language: zh
+  faster_whisper:
+    model: small             # small / medium / large-v3，或本地目录（例如 models/faster-whisper-small）
+    device: cuda             # 没有 GPU 时填 cpu
+    compute_type: int8_float16   # cpu 时用 int8
+    beam_size: 1
+  sensevoice:
+    model: iic/SenseVoiceSmall   # ModelScope ID 或本地目录
+    device: cuda:0
+  vad:
+    # 简单能量 VAD：静音超过 silence_ms 视为一句话结束
+    energy_threshold: 0.012
+    silence_ms: 700
+    min_speech_ms: 300
+    max_utterance_s: 20
+
+# ---------------- TTS（语音合成） ----------------
+tts:
+  # 可选 cosyvoice / edge / mock；fallback 在主后端加载失败时使用
+  backend: cosyvoice
+  fallback: edge
+  cosyvoice:
+    repo_dir: third_party/CosyVoice              # git clone 的 CosyVoice 仓库目录
+    model_dir: third_party/CosyVoice/pretrained_models/CosyVoice2-0.5B
+    fp16: true
+    # 零样本音色：一段 3~10 秒的参考音频及其文字。默认使用 CosyVoice 仓库自带示例。
+    prompt_wav: third_party/CosyVoice/asset/zero_shot_prompt.wav
+    prompt_text: "希望你以后能够做的比我还好呦。"
+    # 可为不同 App 音色名指定不同参考音频：
+    voices: {}
+    #  Serena: { prompt_wav: voices/serena.wav, prompt_text: "参考音频对应的文字" }
+  edge:
+    voice: zh-CN-XiaoxiaoNeural
+    rate: "+0%"
+
+# ---------------- 数字人口型 ----------------
+avatar:
+  # 可选 musetalk / static
+  #   musetalk：用角色照片实时生成口型视频帧
+  #   static  ：只返回音频，App 显示角色照片 + 呼吸/说话动画（GPU 不够时的兜底）
+  backend: musetalk
+  # 生成速度跟不上实时（实时系数 < min_realtime_factor）时自动降级为 static
+  auto_fallback: true
+  min_realtime_factor: 0.9
+  musetalk:
+    repo_dir: third_party/MuseTalk
+    version: v15
+    unet_model_path: third_party/MuseTalk/models/musetalkV15/unet.pth
+    unet_config: third_party/MuseTalk/models/musetalkV15/musetalk.json
+    whisper_dir: third_party/MuseTalk/models/whisper
+    vae_type: sd-vae
+    fps: 20                  # 3050 8GB 建议 15~20
+    batch_size: 8
+    resolution: 512          # 回传给手机的帧最长边
+    jpeg_quality: 75
+    cache_dir: cache/avatars

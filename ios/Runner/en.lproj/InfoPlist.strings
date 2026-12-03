@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "Xiaoyu";
 "NSMicrophoneUsageDescription" = "Xiaoyu uses your microphone for live voice conversations with your companion.";
 "NSPhotoLibraryUsageDescription" = "Choose a photo to create your companion's portrait.";
+"NSLocalNetworkUsageDescription" = "Xiaoyu uses your local network to connect to the model server on your computer.";

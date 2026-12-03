@@ -1,6 +1,9 @@
 import 'dart:convert';
 
+import 'model_source.dart';
 import 'voice_catalog.dart';
+
+export 'model_source.dart' show ModelSource;
 
 typedef Json = Map<String, dynamic>;
 
@@ -159,8 +162,12 @@ class CallSnapshot {
     this.error,
     this.readyAt,
     this.voice,
+    this.source = ModelSource.cloudVidu,
   });
   final CallPhase phase;
+
+  /// Which engine runs this call; fixed for the call's lifetime.
+  final ModelSource source;
   final String? callId, liveId, error, voice;
   final Character? character;
   final bool controlReady, joined, published, audioReady, firstFrame, muted;
@@ -208,6 +215,7 @@ class CallSnapshot {
     error: error ?? this.error,
     readyAt: readyAt ?? this.readyAt,
     voice: voice ?? this.voice,
+    source: source,
   );
 }
 

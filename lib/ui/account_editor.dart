@@ -497,7 +497,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen>
                                 _savedForm = draft;
                                 _assetSelectionChanged = false;
                               });
-                              if (updated.ready) {
+                              if (updated.ready || !controller.usesCloud) {
                                 await _closeSaved();
                               } else {
                                 notice(

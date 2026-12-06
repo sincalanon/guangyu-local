@@ -12,4 +12,5 @@ Android 12+ 原生启动页受系统 SplashScreen 规范限制，先显示品牌
 ## 光遇 Guangyu 品牌（guangyu-local）
 
 - `guangyu/`：用户提供的光遇 Logo 全套资源（png/svg，见 guangyu/README.txt）。
-- 原生图标（iOS AppIcon、Android mipmap、adaptive foreground、Android 12 launch_icon）与 `icon.png` 均由 `guangyu_app_icon_1024.png` 裁去外框（60px 边距）后 Lanczos 缩放生成；`launch.jpg` 启动图暂未替换。
+- 原生图标（iOS AppIcon、Android mipmap、adaptive foreground、Android 12 launch_icon）与 `icon.png` 均由 `guangyu_app_icon_1024.png` 裁去外框（60px 边距）后 Lanczos 缩放生成。
+- `launch.jpg`（2026-12-06 起）：由 `guangyu_vertical_720x1280.png` 等比缩至 711×1264 居中，两侧用同图模糊延展补足 848×1264，四周渐隐到 #08090D 以与 App 画布无缝衔接；iOS LaunchImage.png 同步。文字边界 (228,835)–(622,1062)，布局测试已同步。

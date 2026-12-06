@@ -340,3 +340,7 @@ Character 在既有 config JSON 增加 voiceProvider，旧记录默认为 qwen_o
 验证边界：离线单元测试覆盖端口编排、协议编解码、LocalServerBackend 多路复用、OpenAI SSE 解析与设置持久化；Python 端 pytest 以 mock 模型覆盖 HTTP 与 WebSocket 全流程。真机麦克风/扬声器、回声消除、iOS 音频会话切换、真实 GPU 模型与 MuseTalk 实时性均未验证，不能以 mock 结果代替。
 
 本地服务器默认使用局域网 HTTP / WS（`http://192.168.x.x:8765`），因此 Android 开启 `usesCleartextTraffic`（network-security-config 无法按 IP 段放行），iOS 增加 `NSAllowsLocalNetworking` 与 `NSLocalNetworkUsageDescription`（双语 InfoPlist.strings），不开启 `NSAllowsArbitraryLoads`。Vidu 云端请求仍全部为 HTTPS；用户可给本地服务器配置令牌。来源：[Android usesCleartextTraffic](https://developer.android.com/guide/topics/manifest/application-element#usesCleartextTraffic)、[NSAllowsLocalNetworking](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity/nsallowslocalnetworking)。
+
+## 2026-12-06：启动图替换为光遇竖版 Logo
+
+保持 848×1264 画幅、contain + 1.06 倍居中的既有构图，只替换图片内容（Flutter launch.jpg 与 iOS LaunchImage.png）。四周渐隐到 #08090D，避免长屏手机上下出现色带。bootstrap_test 的文字边界同步为 (228, 835, 622, 1062)。

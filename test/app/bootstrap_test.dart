@@ -85,7 +85,7 @@ void main() {
       expect(zoom, closeTo(1.06, .001));
       expect(image.fit, BoxFit.contain);
       // Bounds measured from the supplied poster, including every text line.
-      const text = Rect.fromLTRB(225, 842, 625, 1080);
+      const text = Rect.fromLTRB(228, 835, 622, 1062);
       expect(source.left, lessThan(text.left));
       expect(source.right, greaterThan(text.right));
       expect(source.top, lessThan(text.top));
